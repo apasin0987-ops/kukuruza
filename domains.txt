@@ -1,0 +1,45 @@
+# AI domains routed selectively via ProtonVPN (/32 exact IPs)
+# Lines starting with # are ignored. After editing, run:
+#   docker exec ai-proton-router /app/scripts/update-routes.sh
+
+# Google Gemini / AI Studio / Antigravity (agy CLI) / Gemini CLI
+gemini.google.com
+aistudio.google.com
+makersuite.google.com
+generativelanguage.googleapis.com
+cloudcode-pa.googleapis.com
+daily-cloudcode-pa.sandbox.googleapis.com
+autopush-cloudcode-pa.sandbox.googleapis.com
+aiplatform.googleapis.com
+us-central1-aiplatform.googleapis.com
+europe-west4-aiplatform.googleapis.com
+alkalimakersuite-pa.clients6.google.com
+waa-pa.clients6.google.com
+proactivebackend-pa.googleapis.com
+geller-pa.googleapis.com
+aisandbox-pa.googleapis.com
+robinfrontend-pa.googleapis.com
+assistant-s3-pa.googleapis.com
+notebooklm.google.com
+labs.google
+jules.google.com
+antigravity.google
+antigravity-unleash.goog
+
+# Anthropic / Claude / Claude Code CLI
+claude.ai
+anthropic.com
+api.anthropic.com
+console.anthropic.com
+
+# OpenAI / ChatGPT / Codex CLI / Sora
+chatgpt.com
+chat.openai.com
+openai.com
+platform.openai.com
+api.openai.com
+auth.openai.com
+auth0.openai.com
+ab.chatgpt.com
+ws.chatgpt.com
+sora.com

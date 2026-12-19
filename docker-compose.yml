@@ -1,0 +1,22 @@
+services:
+  ai-proton-router:
+    build: .
+    container_name: ai-proton-router
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - IFACE_NAME=${IFACE_NAME:-warp}
+      - AMNEZIA_BRIDGE=${AMNEZIA_BRIDGE:-amn0}
+      - TABLE_ID=${TABLE_ID:-51820}
+      - RULE_PRIO=${RULE_PRIO:-100}
+      - ROUTE_PROTO=${ROUTE_PROTO:-42}
+      - MTU=${MTU:-1320}
+      - TCP_MSS=${TCP_MSS:-1240}
+      - REFRESH_INTERVAL=${REFRESH_INTERVAL:-900}
+    volumes:
+      - ./proton.conf:/config/proton.conf:ro
+      - ./domains.txt:/config/domains.txt:ro
+      - ./exclude-domains.txt:/config/exclude-domains.txt:ro

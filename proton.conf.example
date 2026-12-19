@@ -1,0 +1,13 @@
+# Copy this file to proton.conf and paste your ProtonVPN (or any WireGuard) config.
+# Get a free WireGuard config at: https://account.protonvpn.com -> Downloads -> WireGuard configuration (GNU/Linux)
+# NOTE: proton.conf is listed in .gitignore and will NOT be committed to GitHub.
+
+[Interface]
+PrivateKey = PASTE_YOUR_PRIVATE_KEY_HERE
+Address = 10.2.0.2/32
+
+[Peer]
+PublicKey = PASTE_SERVER_PUBLIC_KEY_HERE
+AllowedIPs = 0.0.0.0/0
+Endpoint = 185.177.125.172:51820
+PersistentKeepalive = 25

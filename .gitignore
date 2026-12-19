@@ -1,0 +1,5 @@
+# Never commit real VPN keys or local env overrides
+proton.conf
+*.conf
+!proton.conf.example
+.env
