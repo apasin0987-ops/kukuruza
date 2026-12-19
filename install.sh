@@ -17,12 +17,22 @@ else
   exit 1
 fi
 
+# Allow passing a config file path as argument: ./install.sh /path/to/wg.conf
+if [ "${1:-}" != "" ] && [ -f "$1" ]; then
+  cp "$1" ./proton.conf
+  chmod 600 ./proton.conf
+  echo "Copied $1 -> ./proton.conf"
+fi
+
 if [ ! -f ./proton.conf ]; then
   echo "=== proton.conf not found ==="
-  echo "Paste your ProtonVPN WireGuard config below, then press Enter and Ctrl+D:"
+  echo "Option 1 (recommended): upload your .conf file via scp to $(pwd)/proton.conf and re-run ./install.sh"
+  echo "Option 2: pass file path as argument: ./install.sh /path/to/wg-file.conf"
+  echo "Option 3: paste your ProtonVPN WireGuard config below, then press Enter and Ctrl+D:"
   echo ""
   cat > ./proton.conf
   chmod 600 ./proton.conf
+  clear 2>/dev/null || true
 fi
 
 if ! grep -q "PrivateKey" ./proton.conf || grep -q "PASTE_YOUR_PRIVATE_KEY_HERE" ./proton.conf; then
