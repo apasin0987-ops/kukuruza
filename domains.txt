@@ -1,6 +1,15 @@
-# AI domains routed selectively via ProtonVPN (/32 exact IPs)
-# Lines starting with # are ignored. After editing, run:
-#   docker exec ai-proton-router /app/scripts/update-routes.sh
+# Domains routed selectively via ProtonVPN (wildcard: includes ALL subdomains!)
+# Powered by live dnsmasq -> ipset (warp_ips) -> fwmark -> table 51820.
+# After editing, run: docker compose restart
+
+# YouTube (catches all dynamic rr*.googlevideo.com video servers in real time!)
+youtube.com
+youtu.be
+googlevideo.com
+ytimg.com
+ggpht.com
+youtubei.googleapis.com
+jnn-pa.googleapis.com
 
 # Google Gemini / AI Studio / Antigravity (agy CLI) / Gemini CLI
 gemini.google.com
@@ -29,17 +38,10 @@ antigravity-unleash.goog
 # Anthropic / Claude / Claude Code CLI
 claude.ai
 anthropic.com
-api.anthropic.com
-console.anthropic.com
 
 # OpenAI / ChatGPT / Codex CLI / Sora
 chatgpt.com
-chat.openai.com
 openai.com
-platform.openai.com
-api.openai.com
-auth.openai.com
-auth0.openai.com
-ab.chatgpt.com
-ws.chatgpt.com
+oaistatic.com
+oaiusercontent.com
 sora.com

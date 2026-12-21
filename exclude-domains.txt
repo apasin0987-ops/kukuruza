@@ -1,9 +1,3 @@
-# Domains that MUST stay on the direct VPS uplink (never routed via ProtonVPN)
-# Prevents YouTube video playback IP-mismatch and Google Search slowdowns.
-youtube.com
-www.youtube.com
-m.youtube.com
-yt3.ggpht.com
-i.ytimg.com
+# Domains excluded from pre-seeding into warp_ips (stay direct on VPS)
 www.google.com
 google.com
